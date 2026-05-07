@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0A0A0A;
+  --card-bg: #111111;
+  --primary-color: #E8722A;
+  --secondary-color: #4A8FE7;
+  --text-main: #FFFFFF;
+  --text-dim: #A0A0A0;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }
+
+/* ============ LAYOUT ============ */
+.section-padding {
+  padding: 100px 10%;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-4px);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(232, 114, 42, 0.3);
+}
+
+.btn-outline {
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: var(--glass-bg);
+  border-color: var(--primary-color);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+p {
+  color: var(--text-dim);
+}
+
+/* ============ RESPONSIVE BREAKPOINTS ============ */
+
+/* Large tablets / small desktops */
+@media (max-width: 1024px) {
+  .section-padding {
+    padding: 80px 6%;
+  }
+
+  h2 { font-size: 2.2rem; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 70px 5%;
+  }
+
+  h1 { font-size: 2.8rem !important; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.1rem; }
+
+  /* Hero section responsive */
+  #home {
+    flex-direction: column !important;
+    padding-top: 120px !important;
+    text-align: center;
+    gap: 40px !important;
+  }
+
+  #home > div:first-child {
+    min-width: unset !important;
+  }
+
+  #home > div:first-child > div { justify-content: center !important; }
+  #home > div:first-child > div:last-child { justify-content: center !important; }
+
+  /* Profile image on mobile */
+  #home > div:last-child > div {
+    width: 260px !important;
+    height: 340px !important;
+  }
+
+  /* Experience timeline */
+  .exp-grid { flex-direction: column !important; }
+
+  /* Project grid */
+  .cv-project-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Education grid */
+  .edu-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* About grid */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact grid */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .section-padding {
+    padding: 60px 4%;
+  }
+
+  h1 { font-size: 2.2rem !important; line-height: 1.2 !important; }
+  h2 { font-size: 1.75rem; margin-bottom: 25px; }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+
+  .glass-card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  /* Stack hero buttons vertically */
+  #home .hero-cta-buttons {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100%;
+  }
+
+  #home .hero-cta-buttons a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Profile image smaller on phone */
+  #home > div:last-child > div {
+    width: 220px !important;
+    height: 280px !important;
+  }
+
+  /* Footer grid */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+
+  /* Experience card layout */
+  .exp-card-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+}
