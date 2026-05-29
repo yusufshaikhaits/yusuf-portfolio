@@ -1,43 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import portfolioData from '../data/portfolioData';
 
 const Experience = () => {
-  const experiences = [
-    {
-      role: "Full Stack Python Developer",
-      company: "Arham IT Solution",
-      period: "2026 – Present",
-      location: "Ahmednagar, Maharashtra",
-      color: "var(--primary-color)",
-      emoji: "💻",
-      points: [
-        "Developing and maintaining web applications using Python and Django framework",
-        "Working on a School Management System (teacher attendance, salary management, admin dashboards)",
-        "Integrating HTML, CSS, and JavaScript templates with Django backend",
-        "Implementing database operations using Django ORM for efficient data handling",
-        "Debugging and optimizing backend logic for attendance tracking, payroll, and reports",
-        "Creating and modifying views, models, and templates to improve system functionality",
-        "Collaborating with team members to convert UI templates into dynamic web pages",
-      ]
-    },
-    {
-      role: "Accounts & Administrative Executive",
-      company: "Sarkar Enterprises",
-      companyNote: "Authorized Distribution Hub of Hindustan Coca-Cola",
-      period: "2021 – 2025",
-      location: "Ahmednagar, Maharashtra",
-      color: "#6366f1",
-      emoji: "📊",
-      points: [
-        "Handled end-to-end accounting operations using Tally ERP",
-        "Managed stock and inventory records (inward, outward, balance tracking)",
-        "Prepared sales invoices, billing reports, and daily entries",
-        "Worked as the sole computer operator and office administrator for 4 years",
-        "Maintained accurate documentation and financial reports",
-        "Coordinated with vendors, delivery staff, and internal team",
-      ]
-    }
-  ];
+  const { experience } = portfolioData;
 
   return (
     <>
@@ -48,7 +14,7 @@ const Experience = () => {
         </p>
 
         <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '35px' }}>
-          {experiences.map((exp, index) => (
+          {experience.map((exp, index) => (
             <motion.div
               key={exp.role}
               initial={{ opacity: 0, y: 30 }}

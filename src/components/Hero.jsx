@@ -1,8 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
+import portfolioData from '../data/portfolioData';
+import ResumeDownload from './ResumeDownload';
 
 const Hero = () => {
+  const { personal } = portfolioData;
+
   return (
     <>
       <section id="home" className="section-padding" style={{
@@ -24,26 +28,27 @@ const Hero = () => {
             Hello, I'm
           </h3>
           <h1 className="hero-title" style={{ fontSize: '4rem', lineHeight: '1.1', marginBottom: '16px' }}>
-            Shaikh Yusuf Yunus
+            {personal.fullName}
           </h1>
           <h2 className="hero-subtitle" style={{ fontSize: '1.5rem', color: 'var(--text-dim)', marginBottom: '25px', fontWeight: 500 }}>
-            ServiceNow Developer | Full Stack Developer
+            {personal.title}
           </h2>
           <p style={{ fontSize: '1rem', maxWidth: '560px', marginBottom: '36px', lineHeight: '1.8' }}>
             ServiceNow Developer with hands-on experience in ITSM modules, scripting, and workflow automation.
-            Skilled in Business Rules, Client Scripts, UI Policies, and Flow Designer — plus Python & Django web development.
+            Skilled in Business Rules, Client Scripts, UI Policies, and Flow Designer — plus Python &amp; Django web development.
           </p>
 
           <div className="hero-cta-buttons" style={{ display: 'flex', gap: '16px', marginBottom: '36px', flexWrap: 'wrap' }}>
             <a href="#projects" className="btn-primary">View My Work</a>
             <a href="#contact" className="btn-outline">Contact Me</a>
+            <ResumeDownload />
           </div>
 
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-            <SocialLink href="https://www.linkedin.com/in/yusuf-shaikh-188136292/" icon={<LinkedInIcon />} label="LinkedIn" />
-            <SocialLink href="https://www.instagram.com/yusuflogix" icon={<InstagramIcon />} label="Instagram" />
-            <SocialLink href="https://www.youtube.com/@yusuflogix" icon={<YoutubeIcon />} label="YouTube" />
-            <SocialLink href="mailto:yusufshaikh200209@gmail.com" icon={<Mail size={20} />} label="Email" />
+            <SocialLink href={personal.linkedin} icon={<LinkedInIcon />} label="LinkedIn" />
+            <SocialLink href={personal.instagram} icon={<InstagramIcon />} label="Instagram" />
+            <SocialLink href={personal.youtube} icon={<YoutubeIcon />} label="YouTube" />
+            <SocialLink href={`mailto:${personal.email}`} icon={<Mail size={20} />} label="Email" />
           </div>
         </motion.div>
 
@@ -64,7 +69,7 @@ const Hero = () => {
           }}>
             <img
               src="/images/profile.png"
-              alt="Shaikh Yusuf Yunus"
+              alt={personal.fullName}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
@@ -85,7 +90,7 @@ const Hero = () => {
           .hero-subtitle { font-size: 1rem !important; }
           .hero-image-wrap { width: 200px !important; height: 270px !important; }
           #home .hero-cta-buttons { flex-direction: column; align-items: center; }
-          #home .hero-cta-buttons a { width: 80%; text-align: center; justify-content: center; }
+          #home .hero-cta-buttons a, #home .hero-cta-buttons button { width: 80%; text-align: center; justify-content: center; }
         }
       `}</style>
     </>

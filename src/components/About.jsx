@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import portfolioData from '../data/portfolioData';
 
 const About = () => {
+  const { personal, stats } = portfolioData;
+
   return (
     <>
       <section id="about" className="section-padding" style={{ background: '#070707' }}>
@@ -23,7 +26,7 @@ const About = () => {
               viewport={{ once: true }}
             >
               <h3 style={{ color: 'var(--primary-color)', marginBottom: '18px', fontSize: '1.25rem' }}>
-                ServiceNow Developer &amp; Full Stack Developer
+                {personal.title}
               </h3>
               <p style={{ fontSize: '1rem', lineHeight: '1.9', marginBottom: '16px', color: 'rgba(255,255,255,0.85)' }}>
                 I am a ServiceNow Developer with hands-on experience in ITSM modules, scripting, and workflow
@@ -43,11 +46,11 @@ const About = () => {
               viewport={{ once: true }}
               style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
             >
-              <InfoRow icon={<Mail size={17} color="var(--primary-color)" />} label="Email" value="yusufshaikh200209@gmail.com" />
-              <InfoRow icon={<Phone size={17} color="var(--primary-color)" />} label="Phone" value="+91 7498547550" />
-              <InfoRow icon={<MapPin size={17} color="var(--primary-color)" />} label="Location" value="Ahmednagar, Maharashtra, India" />
+              <InfoRow icon={<Mail size={17} color="var(--primary-color)" />} label="Email" value={personal.email} />
+              <InfoRow icon={<Phone size={17} color="var(--primary-color)" />} label="Phone" value={personal.phone} />
+              <InfoRow icon={<MapPin size={17} color="var(--primary-color)" />} label="Location" value={personal.location} />
               <InfoRow icon={<span style={{ fontSize: '17px' }}>🎓</span>} label="Education" value="M.C.A. – IMS CDR, Ahmednagar (2024–2026)" />
-              <InfoRow icon={<span style={{ fontSize: '17px' }}>💼</span>} label="Current Role" value="Full Stack Python Developer @ Arham IT Solution" />
+              <InfoRow icon={<span style={{ fontSize: '17px' }}>💼</span>} label="Current Role" value={`${portfolioData.experience[0].role} @ ${portfolioData.experience[0].company}`} />
             </motion.div>
           </div>
 
@@ -57,12 +60,7 @@ const About = () => {
             gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
             gap: '20px'
           }}>
-            {[
-              { value: '4+', label: 'Years Work Experience' },
-              { value: '2+', label: 'Projects Delivered' },
-              { value: '10+', label: 'ServiceNow Modules' },
-              { value: '8+', label: 'Technologies Known' },
-            ].map((stat, i) => (
+            {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}

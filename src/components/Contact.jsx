@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import portfolioData from '../data/portfolioData';
 
 const Contact = () => {
+  const { personal } = portfolioData;
+
   return (
     <section id="contact" className="section-padding">
       <h2 style={{ textAlign: 'center' }}>Get In <span className="gradient-text">Touch</span></h2>
@@ -30,17 +33,17 @@ const Contact = () => {
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px', marginBottom: '35px' }}>
-            <ContactInfo icon={<Mail color="var(--primary-color)" size={20} />} title="Email" value="yusufshaikh200209@gmail.com" href="mailto:yusufshaikh200209@gmail.com" />
-            <ContactInfo icon={<Phone color="var(--primary-color)" size={20} />} title="Phone" value="+91 7498547550" href="tel:+917498547550" />
-            <ContactInfo icon={<MapPin color="var(--primary-color)" size={20} />} title="Location" value="Ahmednagar, Maharashtra, India" />
+            <ContactInfo icon={<Mail color="var(--primary-color)" size={20} />} title="Email" value={personal.email} href={`mailto:${personal.email}`} />
+            <ContactInfo icon={<Phone color="var(--primary-color)" size={20} />} title="Phone" value={personal.phone} href={`tel:${personal.phone.replace(/\s+/g, '')}`} />
+            <ContactInfo icon={<MapPin color="var(--primary-color)" size={20} />} title="Location" value={personal.location} />
           </div>
 
           {/* Social links */}
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {[
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yusuf-shaikh-188136292/' },
-              { label: 'Instagram', href: 'https://www.instagram.com/yusuflogix' },
-              { label: 'YouTube', href: 'https://www.youtube.com/@yusuflogix' },
+              { label: 'LinkedIn', href: personal.linkedin },
+              { label: 'Instagram', href: personal.instagram },
+              { label: 'YouTube', href: personal.youtube },
             ].map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="btn-outline"
                 style={{ padding: '7px 16px', fontSize: '0.82rem' }}>

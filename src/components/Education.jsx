@@ -1,45 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import portfolioData from '../data/portfolioData';
 
 const Education = () => {
-  const education = [
-    {
-      degree: "M.C.A. (Master of Computer Applications)",
-      institution: "Institute of Management Studies, Career Development and Research",
-      location: "Ahmednagar, Maharashtra",
-      period: "2024 – 2026",
-      color: "var(--primary-color)",
-      emoji: "🎓",
-      status: "Ongoing"
-    },
-    {
-      degree: "B.A. (Political Science)",
-      institution: "B.P.H.E Society's Ahmednagar College",
-      location: "Ahmednagar, India",
-      period: "2021 – 2024",
-      color: "#6366f1",
-      emoji: "📚",
-      status: "Completed"
-    },
-    {
-      degree: "HSC (Science)",
-      institution: "B.P.H.E Society's Ahmednagar College",
-      location: "Ahmednagar, Maharashtra",
-      period: "2019 – 2021",
-      color: "#06b6d4",
-      emoji: "📖",
-      status: "Completed"
-    },
-    {
-      degree: "SSC",
-      institution: "Saint Saviour's High School and Junior College",
-      location: "Ahmednagar, India",
-      period: "2018 – 2019",
-      color: "#22c55e",
-      emoji: "🏫",
-      status: "Completed"
-    },
-  ];
+  const { education } = portfolioData;
 
   return (
     <section id="education" className="section-padding">

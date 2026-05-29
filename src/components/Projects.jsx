@@ -1,50 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
+import portfolioData from '../data/portfolioData';
 
 const Projects = () => {
-  const featuredProjects = [
-    {
-      title: "Edunovaa – Smart School Management",
-      description: "A comprehensive SaaS platform for digitizing school administration, including attendance, fees, and reporting.",
-      tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "Python", "Django", "MySQL"],
-      link: "https://edunovaa.in/login",
-      github: "#",
-      image: "/images/edunovaa.png"
-    },
-    {
-      title: "Full-Stack E-Commerce Platform",
-      description: "An online marketplace with product listings, shopping cart, and secure checkout architecture built with Python and Django.",
-      tags: ["Python", "Django", "HTML/CSS", "MySQL"],
-      link: "https://yusufshaikhaits.pythonanywhere.com/",
-      github: "#",
-      image: "/images/ecommerce.png"
-    },
-    {
-      title: "OPD Care v3.0",
-      description: "A robust desktop application for medical clinics to manage patient history and outpatient appointments.",
-      tags: ["Python", "MySQL", "Desktop App"],
-      link: "#",
-      github: "https://github.com/aniruddha-aits/OPD-Care-v3.0",
-      image: "/images/opdcare.png"
-    },
-  ];
-
-  const serviceNowProject = {
-    title: "ServiceNow ITSM Automation Project",
-    description: "A hands-on personal project demonstrating real-world ITSM workflows in ServiceNow. Developed Incident and Service Request flows, Business Rules for auto-assignment and prioritization, SLA policies, approval workflows, and user role management. Completed to build practical skills and understanding of real-world ITSM processes.",
-    tags: ["ServiceNow", "Flow Designer", "Business Rules", "ITSM", "ACL", "SLA", "GlideRecord"],
-    emoji: "⚙️",
-    color: "#22c55e",
-    highlights: [
-      "Incident & Service Request workflows via Flow Designer",
-      "Business Rules for auto-assignment & prioritization",
-      "Service Catalog items & Record Producers",
-      "SLA policies, notifications & approval workflows",
-      "User role management & ACL configuration",
-      "Form customization, UI Policies & Client Scripts",
-    ]
-  };
+  const { featured: featuredProjects, serviceNow: serviceNowProject } = portfolioData.projects;
 
   return (
     <section id="projects" className="section-padding">
@@ -200,7 +160,7 @@ const Projects = () => {
 
 const GithubIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
   </svg>
 );
 

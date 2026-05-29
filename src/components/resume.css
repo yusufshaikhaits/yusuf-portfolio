@@ -1,0 +1,303 @@
+/* ============================================================
+   ATS-FRIENDLY RESUME STYLES (Single Page Compressed)
+   ============================================================
+   - Single-column, black-and-white, no graphics/charts
+   - Compact typography optimized for 1-page fit
+   - Print-ready at exactly US-Letter (8.5 × 11 in)
+   ============================================================ */
+
+/* ── Base Reset ────────────────────────────────── */
+.resume-page {
+  font-family: 'Inter', 'Calibri', 'Segoe UI', Arial, sans-serif;
+  color: #000000;
+  background: #ffffff;
+  line-height: 1.35;
+  font-size: 8.5pt;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+.resume-page * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Header / Name Block ──────────────────────── */
+.resume-header {
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #000000;
+  margin-bottom: 10px;
+}
+
+.resume-header h1 {
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.resume-header-title {
+  font-size: 9pt;
+  font-weight: 600;
+  color: #222222;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.resume-contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 8.5pt;
+  color: #333333;
+}
+
+.resume-contact-row span {
+  white-space: nowrap;
+}
+
+.resume-contact-row a {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* ── Section Headings ─────────────────────────── */
+.resume-section {
+  margin-bottom: 8px;
+}
+
+.resume-section-title {
+  font-size: 10pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #000000;
+  border-bottom: 1px solid #999999;
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+
+/* ── Summary ──────────────────────────────────── */
+.resume-summary {
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: #111111;
+  text-align: justify;
+}
+
+/* ── Skills ───────────────────────────────────── */
+.resume-skills-group {
+  margin-bottom: 2px;
+}
+
+.resume-skills-label {
+  font-weight: 700;
+  font-size: 8.5pt;
+  color: #000000;
+  display: inline;
+}
+
+.resume-skills-list {
+  display: inline;
+  font-size: 8.5pt;
+  color: #111111;
+}
+
+/* ── Experience & Projects ────────────────────── */
+.resume-entry {
+  margin-bottom: 8px;
+}
+
+.resume-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 1px;
+}
+
+.resume-entry-role {
+  font-weight: 700;
+  font-size: 9pt;
+  color: #000000;
+}
+
+.resume-entry-period {
+  font-size: 8.5pt;
+  color: #222222;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.resume-entry-company {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #222222;
+  margin-bottom: 2px;
+}
+
+.resume-entry-note {
+  font-size: 8pt;
+  color: #444444;
+  font-style: italic;
+  margin-bottom: 2px;
+}
+
+.resume-entry-points {
+  list-style: disc;
+  padding-left: 16px;
+  margin-top: 2px;
+}
+
+.resume-entry-points li {
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #111111;
+  margin-bottom: 1px;
+}
+
+/* ── Project Entries ──────────────────────────── */
+.resume-project-title {
+  font-weight: 700;
+  font-size: 9pt;
+  color: #000000;
+  margin-bottom: 1px;
+}
+
+.resume-project-tech {
+  font-size: 8pt;
+  color: #444444;
+  margin-bottom: 1px;
+}
+
+.resume-project-desc {
+  font-size: 8.5pt;
+  color: #111111;
+  line-height: 1.35;
+}
+
+/* ── Education ────────────────────────────────── */
+.resume-edu-degree {
+  font-weight: 700;
+  font-size: 9pt;
+  color: #000000;
+}
+
+.resume-edu-school {
+  font-size: 8.5pt;
+  color: #222222;
+}
+
+.resume-edu-meta {
+  font-size: 8pt;
+  color: #444444;
+}
+
+/* ── Certifications ───────────────────────────── */
+.resume-cert {
+  margin-bottom: 2px;
+}
+
+.resume-cert-title {
+  font-weight: 700;
+  font-size: 8.5pt;
+  color: #000000;
+}
+
+.resume-cert-meta {
+  font-size: 8pt;
+  color: #444444;
+}
+
+/* ── Print Optimization ───────────────────────── */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .resume-page {
+    padding: 0.15in 0.25in;
+    max-width: 100%;
+    font-size: 8.5pt;
+  }
+
+  .resume-section {
+    break-inside: avoid;
+  }
+
+  .resume-entry {
+    break-inside: avoid;
+  }
+}
+
+/* ── Download Button (portfolio site) ─────────── */
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e8722a, #d4601d);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 18px rgba(232, 114, 42, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.resume-download-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.resume-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(232, 114, 42, 0.4);
+}
+
+.resume-download-btn:hover::before {
+  opacity: 1;
+}
+
+.resume-download-btn:active {
+  transform: translateY(0);
+}
+
+.resume-download-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner animation */
+.resume-download-btn .btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: resume-spin 0.7s linear infinite;
+}
+
+@keyframes resume-spin {
+  to { transform: rotate(360deg); }
+}

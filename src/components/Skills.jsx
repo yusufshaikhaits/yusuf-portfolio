@@ -1,33 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import portfolioData from '../data/portfolioData';
 
 const Skills = () => {
-  const serviceNowSkills = [
-    { name: 'ITSM Modules (Incident, Problem, Change)', level: '88%' },
-    { name: 'Business Rules & Client Scripts', level: '85%' },
-    { name: 'Flow Designer & Workflow Automation', level: '82%' },
-    { name: 'Service Catalog & Record Producers', level: '80%' },
-    { name: 'SLA, Notifications & ACL', level: '80%' },
-    { name: 'Form Customization & UI Policies', level: '83%' },
-  ];
-
-  const techSkills = [
-    { name: 'HTML & CSS', level: '95%' },
-    { name: 'JavaScript', level: '85%' },
-    { name: 'Python (Django Framework)', level: '85%' },
-    { name: 'MySQL & GlideRecord', level: '80%' },
-    { name: 'Bootstrap', level: '88%' },
-    { name: 'Git (Basic)', level: '70%' },
-  ];
-
-  const softSkills = [
-    'Effective Communication',
-    'Problem-Solving',
-    'Team Collaboration',
-    'Adaptability & Flexibility',
-    'Time Management',
-    'Continuous Learning',
-  ];
+  const { serviceNow, technical, soft } = portfolioData.skills;
 
   return (
     <section id="skills" className="section-padding">
@@ -53,7 +29,7 @@ const Skills = () => {
             }}>⚙️</div>
             <h3 style={{ fontSize: '1.2rem' }}>ServiceNow Skills</h3>
           </div>
-          {serviceNowSkills.map((skill, index) => (
+          {serviceNow.map((skill, index) => (
             <SkillBar key={skill.name} skill={skill} index={index} />
           ))}
         </motion.div>
@@ -75,7 +51,7 @@ const Skills = () => {
             }}>💻</div>
             <h3 style={{ fontSize: '1.2rem' }}>Programming & Web</h3>
           </div>
-          {techSkills.map((skill, index) => (
+          {technical.map((skill, index) => (
             <SkillBar key={skill.name} skill={skill} index={index} />
           ))}
         </motion.div>
@@ -100,7 +76,7 @@ const Skills = () => {
             <h3 style={{ fontSize: '1.2rem' }}>Soft Skills</h3>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            {softSkills.map((skill) => (
+            {soft.map((skill) => (
               <span key={skill} style={{
                 padding: '8px 20px',
                 background: 'rgba(232,114,42,0.1)',
